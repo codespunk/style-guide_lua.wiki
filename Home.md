@@ -16,7 +16,7 @@
 * **[Include Files and Require Statements](https://github.com/codespunk/style-guide_lua/wiki/General-Recommendations#include-files-and-require-statements)**
   * **[Use dotfile() over require() when including Lua files](https://github.com/codespunk/style-guide_lua/wiki/General-Recommendations#use-dotfile-over-require-when-including-lua-files)**
   * **[Shared libraries included by require() should be located in the lib/ path of the project folder](https://github.com/codespunk/style-guide_lua/wiki/General-Recommendations#shared-libraries-included-by-require-should-be-located-in-the-lib-path-of-the-project-folder)**
-  * **[Favor include paths relative to the source file or the project directory. Do not use absolute paths](https://github.com/codespunk/style-guide_lua/wiki/General-Recommendations#favor-include-paths-relative-to-the-source-file-or-the-project-directory-do-not-use-absolute-paths)**
+  * **[Use include paths relative to the source file or the project directory](https://github.com/codespunk/style-guide_lua/wiki/General-Recommendations#favor-include-paths-relative-to-the-source-file-or-the-project-directory-do-not-use-absolute-paths)**
   * **[All libraries should define header guards to prevent multiple inclusion](https://github.com/codespunk/style-guide_lua/wiki/General-Recommendations#all-libraries-should-define-header-guards-to-prevent-multiple-inclusion)**
 
 ### **[Definitions](https://github.com/codespunk/style-guide_lua/wiki/Definitions)**
