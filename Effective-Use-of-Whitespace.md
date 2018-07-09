@@ -8,7 +8,11 @@ A space is always a space and will always be a space. A tab may be two, three, m
 
 Coming from someone who has programmed in many different languages using many different styles, I've found that three spaces is a good fit for Lua.
 
-## Formatting functions for vertical flow
+## Formatting functions
+
+Function parameters and data types must always be defined. See the section: [Always declare function parameter and return types](https://github.com/codespunk/style-guide_lua/wiki/Declaring-Data-Types#always-declare-function-parameter-and-return-types) for additional information.
+
+for vertical flow
 
 Reading code is an inherently vertical process. As you read you code there may be statements which proceeds horizontally but the natural progression of information is always experienced vertically. Statements are typically read as sentences while lists are a collection of fields. Lists which provide information to the programmer should be broken up vertically as each field is itself a statement.
 
