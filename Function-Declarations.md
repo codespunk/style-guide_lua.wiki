@@ -107,10 +107,6 @@ Consider the following example:
 
 Notice how the return type is aligned with the function. This is because the function returns the type. The next indentation is the function name, the next bit of important information. And finally, the parameter list. Not only is it easy to quickly identify each data type, but it's also easy to perform more mundane tasks such as counting the number of arguments; this would have been very difficult otherwise.
 
-many parameters there are and to pick out which part is the data type and which is the variable. It's 
-
-Although programming is a language, some information is provided as a list instead of a statement.
-
 ## 80 columns
 
 ## Tabs or Spaces
