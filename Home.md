@@ -36,7 +36,7 @@ Each individual often has their own personal workflow through which they are mos
 
 ## File Names
 
-Code which is to be considered a "library" should be split into two parts: the header (prefixed by "h_") and the source file (prefixed by "lib_"). Unlike C++, Lua is not a compiled language and a header file in this context has no meaning. It is however a useful organizational tool for public documentation and comments, a place to declare forward declarations, to clarify the order of includes in a language which does not have compile-time resolution, and to separate public APIs from private definitions.
+Code which is to be considered a "library" should be split into two parts: the header (prefixed by "h_") and the source file (prefixed by "lib_"). Unlike C++, Lua is not a compiled language and a header file in this context has no meaning but is useful as an organizational tool.
 
 Example of a library with header and source file:
 
@@ -49,9 +49,11 @@ Example of a project file:
 
     prj_Game.lua
 
+The motivation for this is to make provide a common place for documentation and comments, a place to declare forward declarations, a way to clarify the order of includes, and to separate public APIs from private definitions. The importance of a clear chain of dependencies cannot be understated in any a language which does not have any form of compile-time resolution.
 
+### Favor storing all libraries in include/ when the project contains many files
 
-separate lazily
+For small projects it may be convenient to store everything in the same directory. But when a project grows it can become unmanageable to store everything in this way. All libraries should be stored in the include/ folder of the project directory or its subfolders.
 
 ## Include Files and Require Statements
 
