@@ -18,6 +18,31 @@ Accepting that programming is itself a form of communication, even a _language_ 
 
 Standards arose from the need to collaborate with others in a way that was consistent for its readers and to alleviate the burden of translation. This would provide some assurance that those familiar with the standard would could not only read but understand the author's intent.
 
+A style guide for software is then no different from any other standard. It's meant to be used as blinders for the author so that they can focus on the content and to provide relief for the reader by providing a consistent presentation.
+
+## The Goal of this Style Guide
+
+The goal of this style guide is to make writing code in Lua easier to write for those coming from strictly typed languages and easier to read for anyone trying to maintain the code later.
+
+As a programmer who is experienced in C++ and Java, I admire Lua's simplicity, ease of implementation, and simple structure. If you are already familiar with other languages then it is very easy to pickup Lua and immediately start producing results without any boilerplate code or the need for a large IDE for analysis and introspection. But all of this simplicity comes at a cost.
+
+As simple can be to write code in Lua, many of the features which make it as approachable as it is are also responsible for making it hard to read. This is primarily due to its lack of strictly defined types, nil values, shared keywords, multiple return values, sparse arrays, second-class objects, tables as the only container, and a small standard library. I could continue on like this for some time but I feel that this short list provides a sufficient impact.
+
+Lua serves its purpose and I recognize that. It is a tiny language that is easy to extend and implement as a scripting language in any environment. You don't _need_ to use a style guide to get things done. But if you plan on maintaining your work or collaborating on it with others, then following any style guide, be it this one or another, is encouraged.
+
+Each individual often has their own personal workflow for which they are
+
+for those not using an ide
+
+ and the ease of implementation it provides as the host
+
+find Lua's 
+
+
+Understanding and maintaining source code is just like reading 
+
+
+---
 
 
 requiring someone who may already be familiar with a language from 
