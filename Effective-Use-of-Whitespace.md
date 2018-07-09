@@ -10,7 +10,11 @@ Coming from someone who has programmed in many different languages using many di
 
 ## Formatting functions
 
-Function parameters and data types must always be defined. See the section: [Always declare function parameter and return types](https://github.com/codespunk/style-guide_lua/wiki/Declaring-Data-Types#always-declare-function-parameter-and-return-types) for additional information.
+### Function parameters and data types must always be defined.
+
+See the section: [Always declare function parameter and return types](https://github.com/codespunk/style-guide_lua/wiki/Declaring-Data-Types#always-declare-function-parameter-and-return-types) for additional information.
+
+### Functions 
 
 for vertical flow
 
