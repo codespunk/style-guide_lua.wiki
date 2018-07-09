@@ -111,6 +111,6 @@ The perfect layout of a function is easy on the eyes with all important informat
 
 ## 79 Characters for 80 Columns
 
-A maximum width of 80 columns is the most prevalent standard for programming languages and it is often more than enough to express a complete thought in any language that supports arbitrary line breaks, such as Lua. The maximum width of each line of a source file should not exceed 79 characters. Technically speaking, it provides compatibility for editors which place a marker glyph in the final column (line 80) when wrapping and for editors which may begin wrapping at line 80. Although this restriction is primarily motivated by philosophical reasons as it also encourages writing code which is short, concise, and to the point.
+The maximum width of each line of a source file should not exceed 79 characters. This provides the widest compatibility for text editors, parsers, and IDEs. However, this restriction is primarily motivated for philosophical reasons in that it also encourages writing code which is short, concise, and to the point.
 
 Some teams prefer longer line length and it's acceptable to choose an increased width if one can be agreed upon.
