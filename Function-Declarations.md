@@ -1,4 +1,4 @@
-## Formatting Functions
+## Always Declare Function Parameter and Return Types
 
 Lua is a dynamically typed language and therefore its variables don't have types, rather its the values themselves that define a type. Values are stored in variables which are then passed around as references.
 
@@ -15,38 +15,67 @@ The following is a non-inclusive list of the various types in Lua:
 
 Even though variables do not have types in Lua, it is very useful to document in your code what kind of type your code is expecting for both yourself and others.
 
-### Always declare function parameter and return types
-
 Consider the following example of a function in Lua with undocumented parameter types:
 
     function
        SetValue(
           collection,
-          value
+          value,
+          tag
     )
 
-It's easy to determine that the first parameter probably expects a table but you're not sure. The second parameter is more ambiguous in that it simply wants a value. Does it matter if the value is a string? Does it want a number? The answer might be provided by any accompanying documentation, code comments, or at worst, by reading the code and making an educated guess. It's also impossible to tell if this function returns a value.
+It's easy to determine that the first parameter probably expects a table but you're not sure. The second parameter is more ambiguous in that it simply wants a value. Does it matter if the value is a string? Does it want a number? The answer might be provided by any accompanying documentation, code comments, or at worst, by reading the code and making an educated guess. And `tag`, the third parameter could mean anything. It's also impossible to tell if this function returns a value.
 
 Compare the previous example to this one:
 
     function
     --[[ void ]]
        SetValue(
-          --[[ table ]] collection,
-          --[[ int ]] value
+          --[[ _IN     table ]] collection,
+          --[[ _IN     int ]] value
+          --[[ _IN_OPT string ]] tag
     )
 
-Now it can be plainly seen that the collection is indeed a table and the value expects an integer number. By `int` this means that the number only cares about the whole-number value and passing a real number would provide undefined behavior. The result of `void` indicates that no value is returned.
+Now it can be plainly seen that the collection is indeed a table and the value expects an integer number. By `int` this means that the number only cares about the whole-number value and passing a real number would provide undefined behavior. The `tag` parameter is clearly a string. And the result `void` indicates that no value is returned.
 
 Functions should *always* include data types their parameters and return type. This provides a clear declaration of a function's input and output without ambiguity.
 
-### Function parameters and data types must always be defined.
+## Annotate Inputs, Outputs, and Optional Parameters
 
-See the section: [Always declare function parameter and return types](https://github.com/codespunk/style-guide_lua/wiki/Declaring-Data-Types#always-declare-function-parameter-and-return-types) for additional information.
+Consider the following function:
 
-### Functions 
+    function
+    --[[ table ]]
+        Tale_Insert(
+        --[[ table ]] collection,
+        --[[ ? ]] value
+    )
 
-for vertical flow
+It can be deduced just by this declaration that function `Tale_Insert()` accepts a table `collection` and inserts `value` into it. The ambiguity is that tables are passed as references and can be altered in a function. It's impossible to tell from this whether `collection` or a copy of it is modified and returned as the result. There just isn't enough information.
+
+By adding simple annotations to the data types we can easily provide the answer:
+
+    function
+    --[[ table ]]
+        Tale_Insert(
+        --[[ _IN_OUT table ]] collection,
+        --[[ _IN     ? ]] value)
+
+As you can see, `collection` is shown as being both an input and an output. This annotation tells us that it has been modified by the function.
+
+The following is a table of commonly used annotations:
+
+| Annotation | Description
+--- | ---
+| _IN | The parameter is input-only and is not modified.
+| _IN_OPT | This input parameter is optional.
+| _OUT | The parameter is assigned a value. Only tables can be passed by reference.
+| _OUT_OPT | The output parameter is optional.
+| _IN_OUT | The value of the parameter is both read and modified.
+
+Note that type annotation are left-justified with the variable indented to match the longest annotation. The reason for this is to improve vertical flow at a minimal cost of horizontal space. Variable names are **never** indented as this can lead to wasted space for parameter lists which include data types that are exceptionally long.
+
+## Write Functions Vertically Not Horizontally
 
 Reading code is an inherently vertical process. As you read you code there may be statements which proceeds horizontally but the natural progression of information is always experienced vertically. Statements are typically read as sentences while lists are a collection of fields. Lists which provide information to the programmer should be broken up vertically as each field is itself a statement.
 
