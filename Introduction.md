@@ -95,7 +95,7 @@ Example of a project file:
 
 This is to provide a clear distinction of which files in a directory are meant to be executed. This is in contrast to so many possible naming conventions of the file such as "run.lua", "main.lua", "init.lua", etc. It allows the project to be clearly labeled and also allows multiple project files in the same directory.
 
-### Libraries should be split into two files
+### Split libraries into two files
 
 Code which is to be considered a "library" should be split into two parts: the header (prefixed by "h_") and the source file (prefixed by "lib_"). Unlike C++, Lua is not a compiled language and a header file in this context has no meaning but is useful as an organizational tool.
 
