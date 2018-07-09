@@ -109,8 +109,8 @@ Notice how the return type is aligned with the function. This is because the fun
 
 The perfect layout of a function is easy on the eyes with all important information available at a glance.
 
-## 80 columns
+## 79 Characters for 80 Columns
 
-## Tabs or Spaces
+A maximum width of 80 columns is the most prevalent standard for programming languages and it is often more than enough to express a complete thought in any language that supports arbitrary line breaks, such as Lua. The maximum width of each line of a source file should not exceed 79 characters. Technically speaking, it provides compatibility for editors which place a marker glyph in the final column (line 80) when wrapping and for editors which may begin wrapping at line 80. Although this restriction is primarily motivated by philosophical reasons as it also encourages writing code which is short, concise, and to the point.
 
-strikes a balance
+Some teams prefer longer line length and it's acceptable to choose an increased width if one can be agreed upon.
