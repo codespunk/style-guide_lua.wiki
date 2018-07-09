@@ -63,7 +63,7 @@ Note that headers include their source counterpart which allows the entire libra
 
 For the sake of clarity, `dotfile()` is preferred over `require()` when including Lua files as it can be easily observed that the dependency is a script. This is in contrast to `require()` which requires the omission of the .lua extension part and makes it unclear whether the dependency is a script, a shared library, or an init file.
 
-### Shared libraries included by require() should be located in the lib/ path of the project folder
+### Binary dependencies should be located in the lib/ path of the project folder
 
 Shared libraries such as .dll and .so files are considered binary dependencies and should be stored in the lib/ path of the project folder if they are not already available to the environment's PATH.
 
