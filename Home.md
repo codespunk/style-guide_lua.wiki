@@ -51,6 +51,26 @@ Library:
 >     File:write()
 >     File:close()
 
+## Project Structure and Organisation
+
+    Project
+    ├── doc                          # Documentation
+    ├── include                      # Source dependencies
+    │   └── Web-1.52
+    │       └── Web.lua
+    ├── lib                          # Binary dependencies
+    │   └── Lrexlib-PCRE-2.9.0-2
+    │       ├── pcre.dll
+    │       └── lrex_pcre53.dll
+    ├── src                          # Project source files
+    │   ├── h_Strategy.lua
+    │   └── lib_Strategy.lua
+    ├── test
+    │   └── test_Win.lua
+    │   └── test_Lose.lua
+    └── prj_Game.lua                 # Project file
+    └── README.md
+
 ## File Names
 
 ### Scripts which are meant to be run (executable) should be prefixed with "prj_"
