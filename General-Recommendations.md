@@ -34,7 +34,7 @@ For small projects it may be convenient to store everything in the same director
 
 ## File Naming Conventions
 
-### Scripts which are meant to be run (executable) should be prefixed with "prj_"
+### Scripts which are meant to be run (executable) should be prefixed with prj_
 
 Files which are meant to be run are referred to as "project" files and should be prefixed with prj_.
 
