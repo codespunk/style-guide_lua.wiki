@@ -42,7 +42,7 @@ For the sake of clarity, `dotfile()` is preferred over `require()` when includin
 
 ### Shared libraries included by require() should be located in the lib/ path of the project folder
 
-Shared libraries are considered binary dependencies and should be stored in the lib/ path of the project folder if they are not an external dependency already available to the environment's PATH.
+Shared libraries such as .dll and .so files are considered binary dependencies and should be stored in the lib/ path of the project folder if they are not already available to the environment's PATH.
 
 ### Favor include paths relative to the source file or the project directory. Do not use absolute paths.
 
