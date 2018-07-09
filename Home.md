@@ -36,6 +36,23 @@ Each individual often has their own personal workflow through which they are mos
 
 ## File Names
 
+Code which is to be considered a "library" should be split into two parts: the header (prefixed by "h_") and the source file (prefixed by "lib_"). Unlike C++, Lua is not a compiled language and a header file in this context has no meaning. It is however a useful organizational tool for public documentation and comments, a place to declare forward declarations, to clarify the order of includes in a language which does not have compile-time resolution, and to separate public APIs from private definitions.
+
+Example of a library with header and source file:
+
+    h_Sound.lua
+    lib_Sound.lua
+
+Files which are meant to be run are referred to as "project" files and should be prefixed with prj_.
+
+Example of a project file:
+
+    prj_Game.lua
+
+
+
+separate lazily
+
 ## Include Files and Require Statements
 
 ### Use dotfile() over require() when including Lua files.
