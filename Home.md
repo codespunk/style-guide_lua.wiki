@@ -121,9 +121,9 @@ The complete form of a header guard is as follows:
 
 At the first inclusion of this code, the header guard `_H_PROJECT_LUA_COOLCODE` is undefined. This will proceed to set `_H_PROJECT_LUA_COOLCODE = true` and evaluate the rest of the file. The next time any other code attempts to include this file, this header guard will cause the script to immediately return to mitigate any multiple inclusion.
 
-### Favor storing all libraries in include/ when the project contains many files
+### Favor storing all libraries in src/ when the project contains many files
 
-For small projects it may be convenient to store everything in the same directory. But when a project grows it can become unmanageable to store everything in this way. All libraries should be stored in the include/ folder of the project directory or its subfolders.
+For small projects it may be convenient to store everything in the same directory. But when a project grows it can become unmanageable to store everything in this way. All libraries should be stored in the src/ folder of the project directory or its subfolders.
 
 ## Include Files and Require Statements
 
@@ -145,20 +145,20 @@ Example of paths relative to the project directory:
 
 **project/Project.lua:**
     
-    dotfile("include/path/h_FileA.lua")
+    dotfile("src/path/h_FileA.lua")
     
-**project/include/path/h_FileA.lua:**
+**project/src/path/h_FileA.lua:**
 
-    dotfile("include/path/h_FileB.lua")
-    dotfile("include/path/h_FileC.lua")
+    dotfile("src/path/h_FileB.lua")
+    dotfile("src/path/h_FileC.lua")
 
 Example of paths relative to the file directory:
 
 **project/Project.lua:**
     
-    dotfile("include/path/h_FileA.lua")
+    dotfile("src/path/h_FileA.lua")
     
-**project/include/path/h_FileA.lua:**
+**project/src/path/h_FileA.lua:**
 
     dotfile(SOURCE_PATH .. "h_FileB.lua")
     dotfile(SOURCE_PATH .. "h_FileC.lua")
