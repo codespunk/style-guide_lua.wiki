@@ -14,7 +14,19 @@ If so much of the cost of software is maintenance, of which the dominant time ex
 
 It's not unusual to see an author reach for a style guide when writing a novel, perhaps even the venerable <u>[Chicago Manual of Style](http://www.chicagomanualofstyle.org)</u>, originally published in 1906. Words as they are written an presented have a significant impact on reader and how well a particular thought or emotion can be shared.
 
-Accepting that programming is itself a form of communication, even a _language_ unto itself, it should be no surprise then that there are similar guides to for software architects whose final blueprint is the source code they write. Why then are there so many different standards?
+Accepting that programming is itself a form of communication, even a _language_ unto itself, it should be no surprise then that there are similar guides to for software architects whose final blueprint is the source code they write.
+
+Standards arose from the need to collaborate with others in a way that was consistent for its readers and to alleviate the burden of translation. This would provide some assurance that those familiar with the standard would could not only read but understand the author's intent.
+
+
+
+requiring someone who may already be familiar with a language from 
+
+an argument for which would be that there are many different ways of representing the same information Different needs have different requirements. There is a reason why law does not read as poetry, just as technical reference may not meant to be read from start to finish. Every standard is written to provide blinders to help focus a writer's effort on the content and to simultaneously provide a consistent presentation for the reader.
+
+But not every building is constructed of the same materials, just like
+
+Why then are there so many different standards?
 
 
 
