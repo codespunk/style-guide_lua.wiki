@@ -30,7 +30,15 @@ As simple can be to write code in Lua, many of the features which make it as app
 
 Lua serves its purpose and I recognize that. It is a tiny language that is easy to extend and implement as a scripting language in any environment. You don't _need_ to use a style guide to get things done. But if you plan on maintaining your work or collaborating on it with others, then following any style guide, be it this one or another, is encouraged.
 
-Each individual often has their own personal workflow for which they are
+Each individual often has their own personal workflow through which they are most productive. There is an immediate barrier for entry when the first requirement to get anything done is to load up an Integrated Development Environment (IDE), or worse, a specific IDE. While a sophisticated environment is a useful tool for productivity, I believe that code should accessible to anyone using a text editor and able to be introspected naturally with minimal effort. You will see that of the choices I make for style will reflect this.
+
+---
+
+Now where the goal is to understand the code, the additional requirement of understanding the setup use of what might be a foreign environment may be outside the 
+
+documentation api not immediately and conveniently available
+
+A lot of time can be
 
 for those not using an ide
 
