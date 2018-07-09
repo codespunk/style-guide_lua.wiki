@@ -1,5 +1,3 @@
-# Introduction
-
 ## When Writing Good Code Isn't Enough
 
 Good code can be accepted as that which fulfills all of its requirements, has the shortest turnaround, and is as performant as possible. While this definition might be acceptable when describing a small library written by a single programmer, it just isn't an appropriate for projects where quality is constrained by scope, cost, and a strict schedule. Maintenance is another important cost to consider in a software's development life cycle and cannot be overlooked.
