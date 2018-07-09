@@ -15,7 +15,7 @@ The following is a non-inclusive list of the various types in Lua:
 
 Even though variables do not have types in Lua, it is very useful to document in your code what kind of type your code is expecting for both yourself and others.
 
-### Always declare parameter and return types
+### Always declare function parameter and return types
 
 Consider the following example of a function in Lua with undocumented parameter types:
 
