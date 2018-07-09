@@ -36,6 +36,8 @@ Each individual often has their own personal workflow through which they are mos
 
 ## File Names
 
+### Prefix all libraries with "h_" and "lib_" and project (executable) scripts with "prj_"
+
 Code which is to be considered a "library" should be split into two parts: the header (prefixed by "h_") and the source file (prefixed by "lib_"). Unlike C++, Lua is not a compiled language and a header file in this context has no meaning but is useful as an organizational tool.
 
 Example of a library with header and source file:
@@ -50,6 +52,24 @@ Example of a project file:
     prj_Game.lua
 
 The motivation for this is to make provide a common place for documentation and comments, a place to declare forward declarations, a way to clarify the order of includes, and to separate public APIs from private definitions. The importance of a clear chain of dependencies cannot be understated in any a language which does not have any form of compile-time resolution.
+
+### All header files should define "header guards" to prevent multiple inclusion
+
+All header files should define guards to prevent multiple inclusion which can arise for various files requiring the same dependency. It is documented that the `require()` command prevents multiple inclusion but this is not entirely correct. As includes are resolved at runtime and and are not resolved to their absolute path. This has the side effect where different paths to the same file are regarded as different paths entirely. This can cause problems for scripts which expect to only be evaluated once such as simpletons, initializers, and resource caching.
+
+To guarantee uniqueness, header guards should be in the form `_H_<PROJECT>_<PATH>_<FILE>` and be based on the full path in a project's source tree. Note that if you plan to include code from other sources or you plan on sharing your code with others, `<PROJECT>` should be sufficiently unique to prevent collisions.
+
+For example, this is a good name for a header guard:
+
+    _H_CODESPUNK_LUA_COLLECTION
+
+This is the header for a collection library `h_Collection.lua` located in `lua/` of my `codespunk` repository. I am confident that it will be very unlikely for there to be a collision here due to the uniqueness of `CODESPUNK`.
+
+If you do not have a project or organization which is sufficiently unique, an alternative form is to use `_H_<EMAIL>_<PATH>_<FILE>` which is similar to the package naming convention in Java. An example might look like this:
+
+    _H_COM_GMAIL_CODENERD_LUA_COLLECTION
+
+The reason it is important for provide a unique header guard is because scripts are evaluated at runtime. This is in contrast to C++ which the life of a header include only extends as far as its scope. By its very nature, header guards in Lua must be global in scope.
 
 ### Favor storing all libraries in include/ when the project contains many files
 
@@ -75,23 +95,23 @@ Example of paths relative to the project directory:
 
 **project/Project.lua:**
     
-    dotfile("include/path/FileA.lua")
+    dotfile("include/path/h_FileA.lua")
     
-**project/include/path/FileA.lua:**
+**project/include/path/h_FileA.lua:**
 
-    dotfile("include/path/FileB.lua")
-    dotfile("include/path/FileC.lua")
+    dotfile("include/path/h_FileB.lua")
+    dotfile("include/path/h_FileC.lua")
 
 Example of paths relative to the file directory:
 
 **project/Project.lua:**
     
-    dotfile("include/path/FileA.lua")
+    dotfile("include/path/h_FileA.lua")
     
-**project/include/path/FileA.lua:**
+**project/include/path/h_FileA.lua:**
 
-    dotfile(SOURCE_PATH .. "FileB.lua")
-    dotfile(SOURCE_PATH .. "FileC.lua")
+    dotfile(SOURCE_PATH .. "h_FileB.lua")
+    dotfile(SOURCE_PATH .. "h_FileC.lua")
 
 The easiest way to obtain the source file's path relative to the calling script is through `debug.getinfo(1).source` and extracting the path part. The full expression is as follows:
 
