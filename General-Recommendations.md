@@ -67,7 +67,7 @@ For the sake of clarity, `dotfile()` is preferred over `require()` when includin
 
 Shared libraries such as .dll and .so files are considered binary dependencies and should be stored in the lib/ path of the project folder if they are not already available to the environment's PATH.
 
-### Favor include paths relative to the source file or the project directory. Do not use absolute paths
+### Use include paths relative to the source file or the project directory
 
 All of a project's include paths should be listed either relative to the project directory or relative to the source directory. The reason for this being an option is that it is always faster to perform a single lookup rather than trying to evaluate a source file's relative path; this is because Lua does not treat includes as separate files but rather files which are executed in the context of the calling script. It is recommended that includes be made relative to the source directory except in cases where the entire script needs to be evaluated repeatedly. Never use absolute paths as they are easily broken.
 
