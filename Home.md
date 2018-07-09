@@ -34,6 +34,8 @@ Each individual often has their own personal workflow through which they are mos
 
 # General Recommendations
 
+## File Names
+
 ## Include Files and Require Statements
 
 ### Use dotfile() over require() when including Lua files.
@@ -47,6 +49,8 @@ Shared libraries such as .dll and .so files are considered binary dependencies a
 ### Favor include paths relative to the source file or the project directory. Do not use absolute paths.
 
 All of a project's include paths should be listed either relative to the project directory or relative to the source directory. The reason for this being an option is that it is always faster to perform a single lookup rather than trying to evaluate a source file's relative path; this is because Lua does not treat includes as separate files but rather files which are executed in the context of the calling script. It is recommended that includes be made relative to the source directory except in cases where the entire script needs to be evaluated repeatedly. Never use absolute paths as they are easily broken.
+
+The motivation for using a complete path rather than appending to `package.path` is to mitigate collisions between identically named files which reside in different directories.
 
 Example of paths relative to the project directory:
 
