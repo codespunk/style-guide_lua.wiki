@@ -36,7 +36,47 @@ Each individual often has their own personal workflow through which they are mos
 
 ## Include Files and Require Statements
 
-All of a project's header files should be listed as descendants of the project's source directory without use of UNIX directory shortcuts . (the current directory) or .. (the parent directory). For example, google-awesome-project/src/base/logging.h should be included as:
+### Use dotfile() over require() when including Lua files.
+
+For the sake of clarity, `dotfile()` is preferred over `require()` when including Lua files as it can be easily observed that the dependency is a script. This is in contrast to `require()` which requires the omission of the .lua extension part and makes it unclear whether the dependency is a script, a shared library, or an init file.
+
+### Shared libraries included by require() should be located in the lib/ path of the project folder
+
+Shared libraries are considered binary dependencies and should be stored in the lib/ path of the project folder if they are not an external dependency already available to the environment's PATH.
+
+### Favor include paths relative to the source file or the project directory. Do not use absolute paths.
+
+All of a project's include paths should be listed either relative to the project directory or relative to the source directory. The reason for this being an option is that it is always faster to perform a single lookup rather than trying to evaluate a source file's relative path; this is because Lua does not treat includes as separate files but rather files which are executed in the context of the calling script. It is recommended that includes be made relative to the source directory except in cases where the entire script needs to be evaluated repeatedly. Never use absolute paths as they are easily broken.
+
+Example of paths relative to the project directory:
+
+**project/Project.lua:**
+    
+    dotfile("include/path/FileA.lua")
+    
+**project/include/path/FileA.lua:**
+
+    dotfile("include/path/FileB.lua")
+    dotfile("include/path/FileC.lua")
+
+Example of paths relative to the file directory:
+
+**project/Project.lua:**
+    
+    dotfile("include/path/FileA.lua")
+    
+**project/include/path/FileA.lua:**
+
+    dotfile(SOURCE_PATH .. "FileB.lua")
+    dotfile(SOURCE_PATH .. "FileC.lua")
+
+The easiest way to obtain the source file's path relative to the calling script is through `debug.getinfo(1).source` and extracting the path part. The full expression is as follows:
+
+    local SOURCE_PATH = string.match(debug.getinfo(1).source, '^@(.+/).+$')
+
+
+
+without use of directory shortcuts . (the current directory) or .. (the parent directory). For example, google-awesome-project/src/base/logging.h should be included as:
 
 ### Header files must contain an include guard
 
