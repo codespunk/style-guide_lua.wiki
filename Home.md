@@ -152,7 +152,7 @@ The easiest way to obtain the source file's path relative to the calling script 
 
     local SOURCE_PATH = string.match(debug.getinfo(1).source, '^@(.+/).+$')
 
-### All libraries should define "header guards" to prevent multiple inclusion
+### All libraries should define header guards to prevent multiple inclusion
 
 All header files should define guards to prevent multiple inclusion which can arise for various files requiring the same dependency. It is documented that the `require()` command prevents multiple inclusion but this is not entirely correct. As includes are resolved at runtime and and are not resolved to their absolute path. This has the side effect where different paths to the same file are regarded as different paths entirely. This can cause problems for scripts which expect to only be evaluated once such as simpletons, initializers, and resource caching.
 
@@ -178,11 +178,6 @@ The complete form of a header guard is as follows:
     _H_PROJECT_LUA_COOLCODE = true
 
 At the first inclusion of this code, the header guard `_H_PROJECT_LUA_COOLCODE` is undefined. This will proceed to set `_H_PROJECT_LUA_COOLCODE = true` and evaluate the rest of the file. The next time any other code attempts to include this file, this header guard will cause the script to immediately return to mitigate any multiple inclusion.
-
-
-without use of directory shortcuts . (the current directory) or .. (the parent directory). For example, google-awesome-project/src/base/logging.h should be included as:
-
-## Multiple Inclusion
 
 
 
