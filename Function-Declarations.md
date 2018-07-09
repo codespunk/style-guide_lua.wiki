@@ -42,7 +42,7 @@ Functions should *always* include data types their parameters and return type. T
 
 The following is a list of implied types and ranges. Note that as there is no signed or unsigned type, each implied type can be either and it's up to the function's implementation to handle anything that is out of range.
 
-| Value Type | Range
+| Implied Type | Range
 --- | ---
 | byte | -128 to +127, 0 to +255
 | short | -32768 to +32767, 0 to +65535
