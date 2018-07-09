@@ -32,6 +32,16 @@ Lua serves its purpose and I recognize that. It is a tiny language that is easy 
 
 Each individual often has their own personal workflow through which they are most productive. There is an immediate barrier for entry when the first requirement to get anything done is to load up an Integrated Development Environment (IDE), or worse, a specific IDE. While a sophisticated environment is a useful tool for productivity, I believe that code should accessible to anyone using a text editor and able to be introspected naturally with minimal effort. You will see that of the choices I make for style will reflect this.
 
+# General Recommendations
+
+## Include Files and Require Statements
+
+All of a project's header files should be listed as descendants of the project's source directory without use of UNIX directory shortcuts . (the current directory) or .. (the parent directory). For example, google-awesome-project/src/base/logging.h should be included as:
+
+### Header files must contain an include guard
+
+
+
 ---
 
 Now where the goal is to understand the code, the additional requirement of understanding the setup use of what might be a foreign environment may be outside the 
