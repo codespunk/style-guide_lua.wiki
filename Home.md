@@ -71,6 +71,15 @@ If you do not have a project or organization which is sufficiently unique, an al
 
 The reason it is important for provide a unique header guard is because scripts are evaluated at runtime. This is in contrast to C++ which the life of a header include only extends as far as its scope. By its very nature, header guards in Lua must be global in scope.
 
+The complete form of a header guard is as follows:
+
+    if (_H_PROJECT_LUA_COOLCODE) then
+       return
+    end -- if
+    _H_PROJECT_LUA_COOLCODE = true
+
+At the first inclusion of this code, the header guard `_H_PROJECT_LUA_COOLCODE` is undefined. This will proceed to set `_H_PROJECT_LUA_COOLCODE = true` and evaluate the rest of the file. The next time any other code attempts to include this file, this header guard will cause the script to immediately return to mitigate any multiple inclusion.
+
 ### Favor storing all libraries in include/ when the project contains many files
 
 For small projects it may be convenient to store everything in the same directory. But when a project grows it can become unmanageable to store everything in this way. All libraries should be stored in the include/ folder of the project directory or its subfolders.
