@@ -32,7 +32,7 @@ This layout is flexible but it always helps to have a good starting point.
 
 For small projects it may be convenient to store everything in the same directory. But when a project grows it can become unmanageable to store everything in this way. All libraries should be stored in the src/ folder of the project directory or its subfolders.
 
-## File Names
+## File Naming Conventions
 
 ### Scripts which are meant to be run (executable) should be prefixed with "prj_"
 
