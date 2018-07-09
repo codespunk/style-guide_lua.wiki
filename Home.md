@@ -32,9 +32,7 @@ Lua serves its purpose and I recognize that. It is a tiny language that is easy 
 
 Each individual often has their own personal workflow through which they are most productive. There is an immediate barrier for entry when the first requirement to get anything done is to load up an Integrated Development Environment (IDE), or worse, a specific IDE. While a sophisticated environment is a useful tool for productivity, I believe that code should accessible to anyone using a text editor and able to be introspected naturally with minimal effort. You will see that of the choices I make for style will reflect this.
 
-# General Recommendations
-
-## Definitions
+# Definitions
 
 Library:
 > A collection of code which defines an object or a group of similar functions or functions which depend on a common state. All functions and state within a library which is global must be be prefixed with that library's name and may be prefixed by an underscore.
@@ -50,6 +48,8 @@ Library:
 >     File:open()
 >     File:write()
 >     File:close()
+
+# General Recommendations
 
 ## Project Structure and Organisation
 
