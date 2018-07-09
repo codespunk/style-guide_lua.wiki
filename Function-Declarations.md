@@ -107,6 +107,8 @@ Consider the following example:
 
 Notice how the return type is aligned with the function. This is because the function returns the type. The next indentation is the function name, the next bit of important information. And finally, the parameter list. Not only is it easy to quickly identify each data type, but it's also easy to perform more mundane tasks such as counting the number of arguments; this would have been very difficult otherwise.
 
+The perfect layout of a function is easy on the eyes with all important information available at a glance.
+
 ## 80 columns
 
 ## Tabs or Spaces
