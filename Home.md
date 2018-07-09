@@ -34,9 +34,36 @@ Each individual often has their own personal workflow through which they are mos
 
 # General Recommendations
 
+## Definitions
+
+Library:
+> A collection of code which defines an object or a group of similar functions or functions which depend on a common state. All functions and state within a library which is global must be be prefixed with that library's name and may be prefixed by an underscore.
+> 
+> For example, a procedural File library may contain the following functions:
+> 
+>     File_Open()
+>     File_Write()
+>     File_Close()
+> 
+> Whereas an object-oriented file library would contain the following methods:
+> 
+>     File:open()
+>     File:write()
+>     File:close()
+
 ## File Names
 
-### Prefix all libraries with "h_" and "lib_" and project (executable) scripts with "prj_"
+### Scripts which are meant to be run (executable) should be prefixed with "prj_"
+
+Files which are meant to be run are referred to as "project" files and should be prefixed with prj_.
+
+Example of a project file:
+
+    prj_Game.lua
+
+This is to provide a clear distinction of which files in a directory are meant to be executed. This is in contrast to so many possible naming conventions of the file such as "run.lua", "main.lua", "init.lua", etc. It allows the project to be clearly labeled and also allows multiple project files in the same directory.
+
+### Libraries should be split into two files
 
 Code which is to be considered a "library" should be split into two parts: the header (prefixed by "h_") and the source file (prefixed by "lib_"). Unlike C++, Lua is not a compiled language and a header file in this context has no meaning but is useful as an organizational tool.
 
@@ -44,12 +71,6 @@ Example of a library with header and source file:
 
     h_Sound.lua
     lib_Sound.lua
-
-Files which are meant to be run are referred to as "project" files and should be prefixed with prj_.
-
-Example of a project file:
-
-    prj_Game.lua
 
 The motivation for this is to make provide a common place for documentation and comments, a place to declare forward declarations, a way to clarify the order of includes, and to separate public APIs from private definitions. The importance of a clear chain of dependencies cannot be understated in any a language which does not have any form of compile-time resolution.
 
