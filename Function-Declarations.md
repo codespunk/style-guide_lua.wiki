@@ -48,7 +48,7 @@ The following is a list of implied types and ranges. Note that as there is no si
 | short | -32768 to +32767, 0 to +65535
 | int | -2147483648 to +2147483647, 0 to 4294967295
 | quad | -9223372036854775807 to 9223372036854775807, 0 to 18446744073709551615
-| double | +- 2.2250738585072013e-308 till +- 1.7976931348623157e+308
+| real | +- 2.2250738585072013e-308 till +- 1.7976931348623157e+308
 
 ## Annotate Inputs, Outputs, and Optional Parameters
 
