@@ -68,7 +68,7 @@ Library:
     ├── test
     │   └── test_Win.lua
     │   └── test_Lose.lua
-    └── prj_Game.lua                 # Project file
+    ├── prj_Game.lua                 # Project file
     └── README.md
 
 For each project, the folders are:
