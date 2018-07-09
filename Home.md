@@ -10,6 +10,20 @@ Software Engineering](https://pdfs.semanticscholar.org/7eee/629b22cd3db63296cac1
 
 If so much of the cost of software is maintenance, of which the dominant time expenditure is reading and understanding, it can be concluded that any improvement which can be made to productivity to reduce the amount of time required to understand a piece of code, would have a significant impact at increasing its value to the project as whole.
 
+## The Importance of a Standard
+
+It's not unusual to see an author reach for a style guide when writing a novel, perhaps even the venerable <u>[Chicago Manual of Style](http://www.chicagomanualofstyle.org)</u>, originally published in 1906. Words as they are written an presented have a significant impact on reader and how well a particular thought or emotion can be shared.
+
+Accepting that programming is itself a form of communication, even a _language_ unto itself, it should be no surprise then that there are similar guides to for software architects whose final blueprint is the source code they write. Why then are there so many different standards?
+
+
+
+
+The placement of important details can be distilled.
+
+It should be no surprise then that there are similar guides to 
+
+language style how to we speak/write
 
 ---
 
