@@ -19,13 +19,22 @@ Even though variables do not have types in Lua, it is very useful to document in
 
 Consider the following example of a function in Lua with undocumented parameter types:
 
-    function SetValue(collection, value)
+    function
+       SetValue(
+          collection,
+          value
+    )
 
 It's easy to determine that the first parameter probably expects a table but you're not sure. The second parameter is more ambiguous in that it simply wants a value. Does it matter if the value is a string? Does it want a number? The answer might be provided by any accompanying documentation, code comments, or at worst, by reading the code and making an educated guess. It's also impossible to tell if this function returns a value.
 
 Compare the previous example to this one:
 
-    function --[[ void ]] set(--[[ table ]] collection, --[[ int ]] value)
+    function
+    --[[ void ]]
+       SetValue(
+          --[[ table ]] collection,
+          --[[ int ]] value
+    )
 
 Now it can be plainly seen that the collection is indeed a table and the value expects an integer number. By `int` this means that the number only cares about the whole-number value and passing a real number would provide undefined behavior. The result of `void` indicates that no value is returned.
 
