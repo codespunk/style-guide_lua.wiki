@@ -1,0 +1,32 @@
+Introduction
+
+When Writing Good Code Isn't Enough
+
+Good code can be accepted as that which fulfills all of its requirements, has the shortest turnaround, and is as performant as possible. While this definition might be acceptable when describing a small library written by a single programmer, it just isn't an appropriate for projects where quality is constrained by scope, cost, and a strict schedule. Maintenance is another important cost to consider in a software's development life cycle and cannot be overlooked.
+
+In "Frequently Forgotten Fundamental Facts about Software Engineering" by Robert L. Glass talks about how maintenance typically consumes 40-80% (60% average) of software costs and that the time spent during this activity is dominated by the additional task of "understanding the existing product." The conclusion made by Glass that maintenance is more difficult than development.
+
+If so much of the cost of software is maintenance, of which the dominant time expenditure is reading and understanding, it can be concluded that any improvement which can be made to productivity to reduce the amount of time required to understand a piece of code, would have a significant impact at increasing its value to the project as whole.
+
+
+---
+
+notes
+
+If so much time is spent maintenance, of which the dominant activity is reading and understanding, it can be concluded that 
+
+Writing Good Code is like Writing a Novel
+
+
+Write good code is not as straightforward as it might seem. 
+
+Trying to read bad code is a similar experience to reading a bad novel or even a good novel with a bad typesetting. This can lead to an halting or an unnatural progression and make for an unpleasant experience.
+
+ their arrangement and presentation can have a drastic effect 
+
+
+Through re-reading, careful analysis, it is possible to deduce what your interpretation of the author's intent. Sometimes the code you're provided with even comes with some documentation to distill its purpose and explain its interface, much like a short summary of a novel.
+
+It helps if the standard annoys everyone in some way so everyone feels they are on the same playing field. The proposal
+here has evolved over many projects, many companies, and literally a total of many weeks spent arguing. It is no particular
+person's style and is certainly open to local amendments.
