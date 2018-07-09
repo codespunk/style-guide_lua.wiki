@@ -71,6 +71,16 @@ Library:
     └── prj_Game.lua                 # Project file
     └── README.md
 
+For each project, the folders are:
+
+**doc:** Any notes and other documentation are stored here.
+**include:** All dependencies which are themselves lua files.
+**lib:** Any dependencies which are compiled binaries such as .dll and .so files.
+**src:** Any source files which are local to this project.
+**test:** Anything related to unit tests, if applicable.
+
+This layout is flexible but it always helps to have a good starting point.
+
 ## File Names
 
 ### Scripts which are meant to be run (executable) should be prefixed with "prj_"
