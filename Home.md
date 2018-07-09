@@ -81,6 +81,10 @@ For each project, the folders are:
 
 This layout is flexible but it always helps to have a good starting point.
 
+### Favor storing all libraries in src/ when the project contains many files
+
+For small projects it may be convenient to store everything in the same directory. But when a project grows it can become unmanageable to store everything in this way. All libraries should be stored in the src/ folder of the project directory or its subfolders.
+
 ## File Names
 
 ### Scripts which are meant to be run (executable) should be prefixed with "prj_"
@@ -104,36 +108,7 @@ Example of a library with header and source file:
 
 The motivation for this is to make provide a common place for documentation and comments, a place to declare forward declarations, a way to clarify the order of includes, and to separate public APIs from private definitions. The importance of a clear chain of dependencies cannot be understated in any a language which does not have any form of compile-time resolution.
 
-### All header files should define "header guards" to prevent multiple inclusion
-
-All header files should define guards to prevent multiple inclusion which can arise for various files requiring the same dependency. It is documented that the `require()` command prevents multiple inclusion but this is not entirely correct. As includes are resolved at runtime and and are not resolved to their absolute path. This has the side effect where different paths to the same file are regarded as different paths entirely. This can cause problems for scripts which expect to only be evaluated once such as simpletons, initializers, and resource caching.
-
-To guarantee uniqueness, header guards should be in the form `_H_<PROJECT>_<PATH>_<FILE>` and be based on the full path in a project's source tree. Note that if you plan to include code from other sources or you plan on sharing your code with others, `<PROJECT>` should be sufficiently unique to prevent collisions.
-
-For example, this is a good name for a header guard:
-
-    _H_CODESPUNK_LUA_COLLECTION
-
-This is the header for a collection library `h_Collection.lua` located in `lua/` of my `codespunk` repository. I am confident that it will be very unlikely for there to be a collision here due to the uniqueness of `CODESPUNK`.
-
-If you do not have a project or organization which is sufficiently unique, an alternative form is to use `_H_<EMAIL>_<PATH>_<FILE>` which is similar to the package naming convention in Java. An example might look like this:
-
-    _H_COM_GMAIL_CODENERD_LUA_COLLECTION
-
-The reason it is important for provide a unique header guard is because scripts are evaluated at runtime. This is in contrast to C++ which the life of a header include only extends as far as its scope. By its very nature, header guards in Lua must be global in scope.
-
-The complete form of a header guard is as follows:
-
-    if (_H_PROJECT_LUA_COOLCODE) then
-       return
-    end -- if
-    _H_PROJECT_LUA_COOLCODE = true
-
-At the first inclusion of this code, the header guard `_H_PROJECT_LUA_COOLCODE` is undefined. This will proceed to set `_H_PROJECT_LUA_COOLCODE = true` and evaluate the rest of the file. The next time any other code attempts to include this file, this header guard will cause the script to immediately return to mitigate any multiple inclusion.
-
-### Favor storing all libraries in src/ when the project contains many files
-
-For small projects it may be convenient to store everything in the same directory. But when a project grows it can become unmanageable to store everything in this way. All libraries should be stored in the src/ folder of the project directory or its subfolders.
+Note that headers include their source counterpart which allows the entire library act as a single unit when evaluated by the interpreter. When including a library as a dependency, include only the header file.
 
 ## Include Files and Require Statements
 
@@ -177,11 +152,37 @@ The easiest way to obtain the source file's path relative to the calling script 
 
     local SOURCE_PATH = string.match(debug.getinfo(1).source, '^@(.+/).+$')
 
+### All libraries should define "header guards" to prevent multiple inclusion
+
+All header files should define guards to prevent multiple inclusion which can arise for various files requiring the same dependency. It is documented that the `require()` command prevents multiple inclusion but this is not entirely correct. As includes are resolved at runtime and and are not resolved to their absolute path. This has the side effect where different paths to the same file are regarded as different paths entirely. This can cause problems for scripts which expect to only be evaluated once such as simpletons, initializers, and resource caching.
+
+To guarantee uniqueness, header guards should be in the form `_H_<PROJECT>_<PATH>_<FILE>` and be based on the full path in a project's source tree. Note that if you plan to include code from other sources or you plan on sharing your code with others, `<PROJECT>` should be sufficiently unique to prevent collisions.
+
+For example, this is a good name for a header guard:
+
+    _H_CODESPUNK_LUA_COLLECTION
+
+This is the header for a collection library `h_Collection.lua` located in `lua/` of my `codespunk` repository. I am confident that it will be very unlikely for there to be a collision here due to the uniqueness of `CODESPUNK`.
+
+If you do not have a project or organization which is sufficiently unique, an alternative form is to use `_H_<EMAIL>_<PATH>_<FILE>` which is similar to the package naming convention in Java. An example might look like this:
+
+    _H_COM_GMAIL_CODENERD_LUA_COLLECTION
+
+The reason it is important for provide a unique header guard is because scripts are evaluated at runtime. This is in contrast to C++ which the life of a header include only extends as far as its scope. By its very nature, header guards in Lua must be global in scope.
+
+The complete form of a header guard is as follows:
+
+    if (_H_PROJECT_LUA_COOLCODE) then
+       return
+    end -- if
+    _H_PROJECT_LUA_COOLCODE = true
+
+At the first inclusion of this code, the header guard `_H_PROJECT_LUA_COOLCODE` is undefined. This will proceed to set `_H_PROJECT_LUA_COOLCODE = true` and evaluate the rest of the file. The next time any other code attempts to include this file, this header guard will cause the script to immediately return to mitigate any multiple inclusion.
 
 
 without use of directory shortcuts . (the current directory) or .. (the parent directory). For example, google-awesome-project/src/base/logging.h should be included as:
 
-### Header files must contain an include guard
+## Multiple Inclusion
 
 
 
